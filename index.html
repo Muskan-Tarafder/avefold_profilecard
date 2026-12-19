@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Personal profile card for Muskan Tarafder, Software Engineer." />
   <title>Muskan Tarafder | Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     // Apply a stored theme before the page paints to avoid a light-theme flash.
     (function () {
@@ -67,7 +70,7 @@
         radial-gradient(ellipse 14% 10% at 5% 78%, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.28) 42%, transparent 76%),
         radial-gradient(ellipse 12% 9% at 55% 9%, rgba(218, 235, 251, 0.72) 0%, rgba(218, 235, 251, 0.3) 42%, transparent 76%),
         linear-gradient(180deg, #B9D6F2 0%, #E3EEFA 100%);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: "Urbanist", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       transition: color 220ms ease, background 220ms ease;
     }
 
@@ -126,13 +129,15 @@
       z-index: 1;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      min-height: 38px;
-      padding: 7px 11px;
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      border-radius: 999px;
-      color: #244f91;
-      background: rgba(255, 255, 255, 0.55);
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      min-height: 42px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--text);
+      background: var(--card);
       font: inherit;
       font-size: 0.78rem;
       font-weight: 750;
@@ -141,9 +146,9 @@
       transition: transform 180ms ease, background 180ms ease;
     }
 
-    .dark .theme-toggle { color: #eaf3ff; background: rgba(15, 30, 56, 0.58); }
-    .theme-toggle:hover { background: rgba(255, 255, 255, 0.78); }
-    .dark .theme-toggle:hover { background: rgba(15, 30, 56, 0.82); }
+    .dark .theme-toggle { color: var(--text); background: var(--card); }
+    .theme-toggle:hover { background: var(--accent-soft); }
+    .dark .theme-toggle:hover { background: var(--accent-soft); }
     .theme-toggle:active { transform: scale(0.97); }
     .theme-toggle:focus-visible, a:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent); outline-offset: 3px; }
 
@@ -196,21 +201,36 @@
       font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.14em;
+      text-align: center;
       text-transform: uppercase;
     }
 
     .skills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .skill {
-      padding: 8px 11px;
-      border: 1px solid #c9dcf3;
-      border-radius: 999px;
-      color: #2457a1;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 12px;
+      border: 0;
+      border-radius: 10px;
+      color: var(--accent);
       background: var(--accent-soft);
       font-size: 0.8rem;
       font-weight: 700;
+      text-decoration: none;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
     }
 
-    .dark .skill { border-color: #426a9f; color: #b9d5ff; }
+    .skill:hover {
+      background: color-mix(in srgb, var(--accent-soft) 82%, var(--accent) 18%);
+      box-shadow: 0 7px 16px rgba(47, 111, 219, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .skill svg { width: 17px; height: 17px; flex: 0 0 17px; }
+    .skill .python-icon { fill: currentColor; }
+    .skill .django-icon { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .skill .react-icon { fill: none; stroke: currentColor; stroke-width: 1.45; }
 
     .contact-links {
       display: grid;
@@ -233,6 +253,35 @@
     .contact-link:hover { color: var(--card); background: var(--accent); transform: translateY(-2px); }
     .contact-link svg { width: 20px; height: 20px; fill: currentColor; }
     .contact-link .linkedin-icon { fill: none; stroke: currentColor; stroke-width: 2; }
+
+    .about-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 46px;
+      width: 100%;
+      margin-top: 10px;
+      padding: 0 14px;
+      border-radius: 14px;
+      color: #ffffff;
+      background: #2F6FDB;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .about-link:hover {
+      background: #245dbd;
+      box-shadow: 0 8px 18px rgba(47, 111, 219, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .dark .about-link { color: #0F1E38; background: #7FB3FF; }
+    .dark .about-link:hover { color: #071426; background: #9ac5ff; }
+    .about-link:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 3px; }
+    .about-link svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
     .location {
       margin: 15px 0 0;
@@ -289,6 +338,7 @@
         transform: translateX(-50%);
       }
       .intro { text-align: left; }
+      .section-heading { text-align: left; }
       h1 { font-size: 2.8rem; }
       .stats { margin: 26px 0 25px; padding: 16px 0; }
       .skills { justify-content: flex-start; }
@@ -302,6 +352,16 @@
         margin: 0;
         transform: translateX(-50%);
       }
+      .about-link {
+        position: absolute;
+        z-index: 2;
+        top: 344px;
+        left: 18%;
+        width: 190px;
+        margin: 0;
+        transform: translateX(-50%);
+      }
+      .about-link:hover { transform: translateX(-50%) translateY(-2px); }
       .location {
         position: absolute;
         z-index: 2;
@@ -348,9 +408,18 @@
       <section aria-labelledby="skillsHeading">
         <h2 class="section-heading" id="skillsHeading">Technical skills</h2>
         <div class="skills">
-          <span class="skill">Python</span>
-          <span class="skill">React</span>
-          <span class="skill">Django REST Framework</span>
+          <a class="skill" href="https://docs.python.org/3/" target="_blank" rel="noopener noreferrer" aria-label="Python documentation">
+            <svg class="python-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c-4.9 0-4.6 2.1-4.6 2.1v3h4.7v.9H5.5S2.8 8.5 2.8 12s2.4 3.4 2.4 3.4h1.4v-1.7s-.1-2 2-2h4.7s2.2 0 2.2-2.1V5.2S15.8 2.8 12 2.8Zm-2.6 1.7a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Z"/><path d="M12 21.2c4.9 0 4.6-2.1 4.6-2.1v-3h-4.7v-.9h6.6s2.7.3 2.7-3.2-2.4-3.4-2.4-3.4h-1.4v1.7s.1 2-2 2h-4.7s-2.2 0-2.2 2.1v4.4s-.3 2.4 3.5 2.4Zm2.6-1.7a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Z"/></svg>
+            Python
+          </a>
+          <a class="skill" href="https://react.dev/" target="_blank" rel="noopener noreferrer" aria-label="React documentation">
+            <svg class="react-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)"/></svg>
+            React
+          </a>
+          <a class="skill" href="https://www.django-rest-framework.org/" target="_blank" rel="noopener noreferrer" aria-label="Django REST Framework documentation">
+            <svg class="django-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h3v10.1c0 2.4 1.1 3.3 3.2 3.3 1.1 0 2-.2 2.8-.6V4.5h3v14.6c-1.7.8-3.7 1.2-5.9 1.2-4.2 0-6.1-2-6.1-5.5V4.5Z"/><path d="M10.1 9.1h4.6"/></svg>
+            Django REST Framework
+          </a>
         </div>
       </section>
 
@@ -365,7 +434,10 @@
           <svg class="linkedin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 8.7v9.1M6.2 5.9v.1M10.2 17.8v-5.1a3 3 0 0 1 6 0v5.1M10.2 8.7v9.1" fill="none"/><circle cx="6.2" cy="6" r="1.2" fill="currentColor" stroke="none"/></svg>
         </a>
       </nav>
-      <p class="location">Bengaluru, India</p>
+      <a class="about-link" href="https://muski357.xyz" target="_blank" rel="noopener noreferrer">
+        <span>About me</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </a>
     </div>
   </main>
 
