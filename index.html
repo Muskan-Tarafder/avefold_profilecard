@@ -4,17 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Personal profile card for Muskan Tarafder, Software Engineer." />
-  <title>Muskan Tarafder | Profile Card</title>
+  <title>Muskan Tarafder | Profile</title>
   <script>
-    // Set the initial theme before the stylesheet paints to prevent a light-theme flash.
+    // Apply a stored theme before the page paints to avoid a light-theme flash.
     (function () {
       let savedTheme = null;
-      try {
-        savedTheme = localStorage.getItem('profile-theme');
-      } catch (error) {
-        // Storage may be unavailable in private or restricted browsing contexts.
-      }
-
+      try { savedTheme = localStorage.getItem('profile-theme'); } catch (error) {}
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
         document.documentElement.classList.add('dark');
@@ -24,26 +19,32 @@
   <style>
     :root {
       color-scheme: light;
-      --bg: #f3f6fb;
-      --card: rgba(255, 255, 255, 0.86);
-      --text: #172033;
-      --muted: #667085;
-      --line: #e4e9f2;
-      --accent: #635bff;
-      --accent-soft: #eeedff;
-      --shadow: 0 24px 70px rgba(31, 42, 68, 0.13);
+      background: #F5F9FE;
+      --page: #f1f6fc;
+      --card: #ffffff;
+      --surface: #f8fbff;
+      --accent: #2F6FDB;
+      --accent-soft: #e7f0fb;
+      --text: #202d40;
+      --muted: #68778a;
+      --line: #e3ebf5;
+      --icon-bg: #edf4fc;
+      --shadow: 0 22px 65px rgba(48, 89, 139, 0.16);
     }
 
     :root.dark {
       color-scheme: dark;
-      --bg: #0d1220;
-      --card: rgba(22, 29, 48, 0.9);
-      --text: #f5f7ff;
-      --muted: #aab4cc;
-      --line: #2c3650;
-      --accent: #9b95ff;
-      --accent-soft: #29264d;
-      --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+      background: #070D1A;
+      --page: #0b1628;
+      --card: #14243b;
+      --surface: #1a2d48;
+      --accent: #7FB3FF;
+      --accent-soft: #1e3b63;
+      --text: #f3f8ff;
+      --muted: #a9bad0;
+      --line: #2b4668;
+      --icon-bg: #1d385d;
+      --shadow: 0 22px 65px rgba(0, 0, 0, 0.3);
     }
 
     * { box-sizing: border-box; }
@@ -51,171 +52,306 @@
     body {
       min-width: 320px;
       min-height: 100vh;
+      min-height: 100svh;
       margin: 0;
       display: grid;
       place-items: center;
-      padding: 24px 16px;
-      overflow-x: hidden;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: 18px 12px;
       color: var(--text);
       background:
-        radial-gradient(circle at 12% 10%, rgba(99, 91, 255, 0.14), transparent 30%),
-        radial-gradient(circle at 88% 90%, rgba(73, 198, 255, 0.12), transparent 28%),
-        var(--bg);
-      transition: background 220ms ease, color 220ms ease;
+        radial-gradient(ellipse 48% 28% at 10% 18%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.5) 44%, transparent 78%),
+        radial-gradient(ellipse 50% 30% at 92% 34%, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.4) 44%, transparent 78%),
+        radial-gradient(ellipse 58% 26% at 58% 92%, rgba(196, 222, 247, 0.55) 0%, rgba(196, 222, 247, 0.24) 44%, transparent 78%),
+        linear-gradient(180deg, #DCEBFB 0%, #F5F9FE 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: color 220ms ease, background 220ms ease;
+    }
+
+    .dark body {
+      background:
+        radial-gradient(circle at 14% 22%, rgba(180, 216, 255, 0.28) 0 0.8px, transparent 1.4px),
+        radial-gradient(circle at 78% 16%, rgba(180, 216, 255, 0.2) 0 0.7px, transparent 1.3px),
+        radial-gradient(circle at 86% 72%, rgba(180, 216, 255, 0.18) 0 0.8px, transparent 1.4px),
+        radial-gradient(circle at 32% 84%, rgba(180, 216, 255, 0.16) 0 0.7px, transparent 1.3px),
+        radial-gradient(ellipse 48% 34% at 12% 18%, rgba(27, 58, 102, 0.34) 0%, rgba(27, 58, 102, 0.12) 46%, transparent 78%),
+        radial-gradient(ellipse 52% 36% at 88% 42%, rgba(27, 58, 102, 0.26) 0%, rgba(27, 58, 102, 0.08) 46%, transparent 80%),
+        linear-gradient(180deg, #0F1E38 0%, #070D1A 100%);
     }
 
     .profile-card {
-      position: relative;
-      width: min(100%, 720px);
-      padding: 26px;
+      width: min(100%, 430px);
+      overflow: hidden;
       border: 1px solid var(--line);
-      border-radius: 28px;
+      border-radius: 26px;
       background: var(--card);
       box-shadow: var(--shadow);
-      backdrop-filter: blur(18px);
     }
 
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      margin-bottom: 8px;
+    .cover {
+      position: relative;
+      height: 150px;
+      padding: 18px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 62% 46% at 18% 18%, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.22) 42%, transparent 76%),
+        radial-gradient(ellipse 70% 50% at 84% 72%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.16) 42%, transparent 78%),
+        radial-gradient(ellipse 48% 38% at 48% 100%, rgba(255, 255, 255, 0.25) 0%, transparent 75%),
+        linear-gradient(135deg, #A9C9EE 0%, #c5ddf5 48%, #E3EEFA 100%);
+    }
+
+    .dark .cover {
+      background:
+        radial-gradient(ellipse 62% 46% at 18% 18%, rgba(8, 30, 66, 0.42) 0%, rgba(8, 30, 66, 0.18) 42%, transparent 76%),
+        radial-gradient(ellipse 70% 50% at 84% 72%, rgba(10, 39, 82, 0.34) 0%, rgba(10, 39, 82, 0.14) 42%, transparent 78%),
+        radial-gradient(ellipse 48% 38% at 48% 100%, rgba(19, 54, 105, 0.3) 0%, transparent 75%),
+        linear-gradient(135deg, #1B3A66 0%, #173057 48%, #0F1E38 100%);
     }
 
     .theme-toggle {
+      position: relative;
+      z-index: 1;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      min-height: 42px;
-      padding: 8px 12px;
-      border: 1px solid var(--line);
+      gap: 7px;
+      min-height: 38px;
+      padding: 7px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
       border-radius: 999px;
-      color: var(--text);
-      background: transparent;
+      color: #244f91;
+      background: rgba(255, 255, 255, 0.55);
       font: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.78rem;
+      font-weight: 750;
       cursor: pointer;
-      transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+      backdrop-filter: blur(8px);
+      transition: transform 180ms ease, background 180ms ease;
     }
 
-    .theme-toggle:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .dark .theme-toggle { color: #eaf3ff; background: rgba(15, 30, 56, 0.58); }
+    .theme-toggle:hover { background: rgba(255, 255, 255, 0.78); }
+    .dark .theme-toggle:hover { background: rgba(15, 30, 56, 0.82); }
     .theme-toggle:active { transform: scale(0.97); }
-    .theme-toggle:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent); outline-offset: 3px; }
+    .theme-toggle:focus-visible, a:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent); outline-offset: 3px; }
 
-    .intro {
-      display: grid;
-      gap: 22px;
-      align-items: center;
+    .profile-body { padding: 0 22px 22px; }
+
+    .avatar-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      margin: -56px auto 15px;
+      padding: 5px;
+      border-radius: 50%;
+      background: var(--card);
+      box-shadow: 0 8px 24px rgba(53, 43, 74, 0.18);
     }
 
     .avatar {
-      display: grid;
-      place-items: center;
-      width: 112px;
-      height: 112px;
-      margin: 0 auto;
-      border-radius: 32px;
-      color: #fff;
-      background: linear-gradient(135deg, #635bff, #31b7ff);
-      box-shadow: 0 15px 32px rgba(99, 91, 255, 0.28);
-      font-size: 2.25rem;
-      font-weight: 800;
-      letter-spacing: -0.08em;
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center;
+      background: var(--accent-soft);
     }
 
-    .content { text-align: center; }
-    .eyebrow {
-      margin: 0 0 8px;
-      color: var(--accent);
-      font-size: 0.78rem;
+    .intro { text-align: center; }
+    h1 { margin: 0; font-size: clamp(1.8rem, 8vw, 2.4rem); letter-spacing: -0.06em; line-height: 1.1; }
+    .role { margin: 8px 0 3px; color: var(--accent); font-size: 0.98rem; font-weight: 750; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 23px 0;
+      padding: 15px 4px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stat { min-width: 0; text-align: center; }
+    .stat + .stat { border-left: 1px solid var(--line); }
+    .stat-value { display: block; color: var(--text); font-size: 1.02rem; font-weight: 800; }
+    .stat-label { display: block; margin-top: 4px; color: var(--muted); font-size: 0.71rem; }
+
+    .section-heading {
+      margin: 0 0 11px;
+      color: var(--muted);
+      font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
     }
 
-    h1 {
-      margin: 0;
-      font-size: clamp(2rem, 7vw, 3.4rem);
-      line-height: 1.05;
-      letter-spacing: -0.06em;
-    }
-
-    .role {
-      margin: 13px 0 5px;
-      font-size: clamp(1.02rem, 3vw, 1.25rem);
+    .skills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .skill {
+      padding: 8px 11px;
+      border: 1px solid #c9dcf3;
+      border-radius: 999px;
+      color: #2457a1;
+      background: var(--accent-soft);
+      font-size: 0.8rem;
       font-weight: 700;
     }
 
-    .subtitle { margin: 0; color: var(--muted); font-size: 0.98rem; }
+    .dark .skill { border-color: #426a9f; color: #b9d5ff; }
 
-    .divider { height: 1px; margin: 25px 0 20px; background: var(--line); }
-
-    .skills-heading {
-      margin: 0 0 12px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+    .contact-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 22px;
     }
 
-    .skills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .contact-link {
+      display: grid;
+      place-items: center;
+      min-height: 48px;
+      border-radius: 14px;
+      color: var(--accent);
+      background: var(--icon-bg);
+      text-decoration: none;
+      transition: transform 180ms ease, color 180ms ease, background 180ms ease;
+    }
 
-    .skill {
-      padding: 10px 13px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: var(--text);
-      background: var(--accent-soft);
-      font-size: 0.87rem;
-      font-weight: 650;
-      white-space: nowrap;
+    .contact-link:hover { color: var(--card); background: var(--accent); transform: translateY(-2px); }
+    .contact-link svg { width: 20px; height: 20px; fill: currentColor; }
+    .contact-link .linkedin-icon { fill: none; stroke: currentColor; stroke-width: 2; }
+
+    .location {
+      margin: 15px 0 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    .location::before {
+      margin-right: 5px;
+      color: var(--accent);
+      content: "•";
+      font-size: 1rem;
+      vertical-align: -1px;
     }
 
     @media (min-width: 600px) {
-      body { padding: 40px 24px; }
-      .profile-card { padding: 32px; }
-      .intro { grid-template-columns: 140px 1fr; gap: 28px; }
-      .avatar { width: 140px; height: 140px; margin: 0; font-size: 2.7rem; }
-      .content { text-align: left; }
+      body { padding: 32px 22px; }
+      .profile-card { width: min(100%, 700px); }
+      .cover { height: 185px; padding: 22px; }
+      .profile-body { padding: 0 38px 30px; }
+      .avatar-wrap { width: 132px; height: 132px; margin-top: -66px; margin-bottom: 18px; }
+      h1 { font-size: 2.8rem; }
+      .stats { max-width: 530px; margin: 27px auto; }
+      .skills { gap: 10px; }
+    }
+
+    @media (min-width: 960px) {
+      body { padding: 50px; }
+      .profile-card {
+        position: relative;
+        display: grid;
+        grid-template-columns: 36% 64%;
+        width: min(100%, 900px);
+        overflow: visible;
+        min-height: 445px;
+      }
+      .cover { height: 100%; min-height: 445px; border-radius: 26px 0 0 26px; }
+      .profile-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 445px;
+        padding: 34px 42px 34px 28px;
+      }
+      .avatar-wrap {
+        position: absolute;
+        z-index: 2;
+        top: 72px;
+        left: 18%;
+        width: 184px;
+        height: 184px;
+        margin: 0;
+        transform: translateX(-50%);
+      }
+      .intro { text-align: left; }
+      h1 { font-size: 2.8rem; }
+      .stats { margin: 26px 0 25px; padding: 16px 0; }
       .skills { justify-content: flex-start; }
+      .contact-links {
+        position: absolute;
+        z-index: 2;
+        top: 286px;
+        left: 18%;
+        width: 190px;
+        max-width: none;
+        margin: 0;
+        transform: translateX(-50%);
+      }
+      .location {
+        position: absolute;
+        z-index: 2;
+        left: 18%;
+        bottom: 25px;
+        width: 36%;
+        margin: 0;
+        transform: translateX(-50%);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
   <main class="profile-card" aria-label="Personal profile card">
-    <div class="topbar">
+    <div class="cover">
       <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
         <span id="themeIcon" aria-hidden="true">☾</span>
         <span id="themeLabel">Dark mode</span>
       </button>
     </div>
 
-    <section class="intro">
-      <div class="avatar" aria-hidden="true">MT</div>
-      <div class="content">
-        <p class="eyebrow">Hello, I’m</p>
+    <div class="profile-body">
+      <div class="avatar-wrap">
+        <img class="avatar" src="profile.jpg" alt="Portrait of Muskan Tarafder" />
+      </div>
+
+      <section class="intro">
         <h1>Muskan Tarafder</h1>
         <p class="role">Software Engineer (Python Backend)</p>
         <p class="subtitle">CSE (Data Science)</p>
-      </div>
-    </section>
+      </section>
 
-    <div class="divider" role="presentation"></div>
+      <section class="stats" aria-label="Profile highlights">
+        <div class="stat"><span class="stat-value">9.71</span><span class="stat-label">CGPA</span></div>
+        <div class="stat"><span class="stat-value">5+</span><span class="stat-label">Projects</span></div>
+        <div class="stat"><span class="stat-value">1</span><span class="stat-label">Internship</span></div>
+      </section>
 
-    <section aria-labelledby="skillsHeading">
-      <h2 class="skills-heading" id="skillsHeading">Technical skills</h2>
-      <div class="skills">
-        <span class="skill">Python</span>
-        <span class="skill">Django Rest Framework</span>
-        <span class="skill">React</span>
-      </div>
-    </section>
+      <section aria-labelledby="skillsHeading">
+        <h2 class="section-heading" id="skillsHeading">Technical skills</h2>
+        <div class="skills">
+          <span class="skill">Python</span>
+          <span class="skill">Django Rest Framework</span>
+          <span class="skill">React</span>
+        </div>
+      </section>
+
+      <nav class="contact-links" aria-label="Contact links">
+        <a class="contact-link" href="mailto:muskantarafder357@gmail.com" aria-label="Email Muskan Tarafder" title="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h17v13h-17zM4.5 7l7.5 5.5L19.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="contact-link" href="https://github.com/Muskan-Tarafder" target="_blank" rel="noopener noreferrer" aria-label="Muskan Tarafder on GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7a9.3 9.3 0 0 0-2.94 18.12c.46.08.63-.2.63-.44v-1.72c-2.57.56-3.11-1.09-3.11-1.09-.42-1.07-1.02-1.36-1.02-1.36-.84-.57.06-.56.06-.56.93.07 1.42.96 1.42.96.83 1.42 2.18 1.01 2.71.77.08-.6.33-1.01.59-1.24-2.05-.23-4.2-1.03-4.2-4.56 0-1.01.36-1.84.96-2.49-.1-.23-.42-1.18.09-2.46 0 0 .78-.25 2.56.95a8.95 8.95 0 0 1 4.66 0c1.78-1.2 2.56-.95 2.56-.95.51 1.28.19 2.23.09 2.46.6.65.96 1.48.96 2.49 0 3.54-2.16 4.32-4.21 4.55.33.29.62.86.62 1.74v2.58c0 .25.17.53.64.44A9.3 9.3 0 0 0 12 2.7Z"/></svg>
+        </a>
+        <a class="contact-link" href="https://linkedin.com/in/muskan-tarafder" target="_blank" rel="noopener noreferrer" aria-label="Muskan Tarafder on LinkedIn" title="LinkedIn">
+          <svg class="linkedin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 8.7v9.1M6.2 5.9v.1M10.2 17.8v-5.1a3 3 0 0 1 6 0v5.1M10.2 8.7v9.1" fill="none"/><circle cx="6.2" cy="6" r="1.2" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </nav>
+      <p class="location">Bengaluru, India</p>
+    </div>
   </main>
 
   <script>
@@ -227,19 +363,11 @@
     let hasManualTheme = false;
 
     function getSavedTheme() {
-      try {
-        return localStorage.getItem('profile-theme');
-      } catch (error) {
-        return null;
-      }
+      try { return localStorage.getItem('profile-theme'); } catch (error) { return null; }
     }
 
     function saveTheme(theme) {
-      try {
-        localStorage.setItem('profile-theme', theme);
-      } catch (error) {
-        // Continue using the selected theme for this page session.
-      }
+      try { localStorage.setItem('profile-theme', theme); } catch (error) {}
     }
 
     function setTheme(theme, persist = false) {
@@ -262,9 +390,7 @@
     });
 
     systemTheme.addEventListener('change', (event) => {
-      if (!hasManualTheme && !getSavedTheme()) {
-        setTheme(event.matches ? 'dark' : 'light');
-      }
+      if (!hasManualTheme && !getSavedTheme()) setTheme(event.matches ? 'dark' : 'light');
     });
   </script>
 </body>
