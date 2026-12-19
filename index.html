@@ -4,10 +4,49 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Personal profile card for Muskan Tarafder, Software Engineer." />
+  <meta name="author" content="Muskan Tarafder" />
+  <meta name="robots" content="index, follow" />
+  <meta name="geo.region" content="IN-KA" />
+  <meta name="geo.placename" content="Bengaluru, India" />
+  <meta name="theme-color" content="#DCEBFB" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0F1E38" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Muskan Tarafder | Software Engineer" />
+  <meta property="og:description" content="Software Engineer focused on backend development with Python." />
+  <meta property="og:image" content="profile.jpg" />
+  <meta property="profile:first_name" content="Muskan" />
+  <meta property="profile:last_name" content="Tarafder" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Muskan Tarafder | Software Engineer" />
+  <meta name="twitter:description" content="Software Engineer focused on backend development with Python." />
+  <meta name="twitter:image" content="profile.jpg" />
   <title>Muskan Tarafder | Profile</title>
+  <link rel="preload" as="image" href="profile.jpg" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Muskan Tarafder",
+      "jobTitle": "Software Engineer",
+      "description": "Software Engineer focused on backend development with Python.",
+      "image": "profile.jpg",
+      "url": "https://muski357.xyz",
+      "email": "muskantarafder357@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bengaluru",
+        "addressCountry": "IN"
+      },
+      "sameAs": [
+        "https://github.com/Muskan-Tarafder",
+        "https://linkedin.com/in/muskan-tarafder",
+        "https://muski357.xyz"
+      ]
+    }
+  </script>
   <script>
     // Apply a stored theme before the page paints to avoid a light-theme flash.
     (function () {
@@ -59,6 +98,7 @@
       margin: 0;
       display: grid;
       place-items: center;
+      perspective: 1400px;
       padding: clamp(30px, 8vw, 40px) clamp(20px, 6vw, 24px);
       color: var(--text);
       background:
@@ -95,11 +135,183 @@
     .profile-card {
       position: relative;
       width: min(100%, 430px);
-      overflow: hidden;
+      display: grid;
+      overflow: visible;
       border: 1px solid var(--line);
       border-radius: 26px;
       background: var(--card);
       box-shadow: var(--shadow);
+      -webkit-transform-style: preserve-3d;
+      transform-style: preserve-3d;
+      transition: transform 720ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .profile-card.is-flipped { -webkit-transform: rotateY(180deg); transform: rotateY(180deg); }
+
+    .card-front {
+      position: relative;
+      z-index: 1;
+      grid-area: 1 / 1;
+      min-width: 0;
+      overflow: hidden;
+      border-radius: 26px;
+    }
+
+    .card-front,
+    .card-back,
+    .profile-card > .cover,
+    .profile-card > .profile-body,
+    .profile-card > .theme-toggle,
+    .profile-card > .more-toggle {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .profile-card.is-flipped .card-front,
+    .profile-card.is-flipped > .cover,
+    .profile-card.is-flipped > .profile-body,
+    .profile-card.is-flipped > .theme-toggle,
+    .profile-card.is-flipped > .more-toggle { pointer-events: none; }
+
+    .card-back {
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 22px;
+      overflow: hidden;
+      border-radius: 26px;
+      color: var(--text);
+      background: var(--card);
+      -webkit-transform: rotateY(180deg);
+      transform: rotateY(180deg);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      pointer-events: none;
+    }
+
+    .profile-card.is-flipped .card-back { pointer-events: auto; }
+
+    .face-controls {
+      position: absolute;
+      z-index: 4;
+      top: 18px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .back-button,
+    .more-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--text);
+      background: var(--card);
+      font: inherit;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+    }
+
+    .more-toggle {
+      min-height: 42px;
+      padding: 0 12px;
+    }
+
+    .more-toggle svg,
+    .back-button svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .theme-toggle svg { width: 19px; height: 19px; }
+    .more-toggle:hover,
+    .back-button:hover { background: var(--accent-soft); transform: translateY(-1px); }
+    .more-toggle:focus-visible,
+    .back-button:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent); outline-offset: 3px; }
+
+    .back-button {
+      min-height: 42px;
+      padding: 0 12px;
+      font-size: 0.75rem;
+    }
+
+    .back-inner {
+      display: grid;
+      flex: 1;
+      align-items: center;
+      align-content: center;
+      min-height: 0;
+      gap: 24px;
+      padding: 48px 8px 14px;
+    }
+
+    .back-half { min-width: 0; }
+    .back-half:first-child { min-height: 0; max-height: 100%; overflow-y: auto; scrollbar-width: thin; }
+    .back-half + .back-half { padding-top: 22px; border-top: 1px solid var(--line); }
+    .back-kicker { margin: 0 0 8px; color: var(--accent); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+    .back-half h2 { margin: 0; font-size: clamp(1.7rem, 7vw, 2.5rem); letter-spacing: -0.06em; line-height: 1.05; }
+    .back-copy { margin: 12px 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.65; }
+    .back-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; color: var(--accent); font-weight: 800; text-decoration: none; }
+    .back-link svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .back-link:hover { text-decoration: underline; }
+    .vcard-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 46px;
+      margin-top: 18px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 14px;
+      color: #ffffff;
+      background: #2F6FDB;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+    .vcard-button:hover { background: #245dbd; box-shadow: 0 8px 18px rgba(47, 111, 219, 0.2); transform: translateY(-2px); }
+    .vcard-button:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 3px; }
+    .dark .vcard-button { color: #0F1E38; background: #7FB3FF; }
+    .dark .vcard-button:hover { background: #9ac5ff; }
+    .vcard-button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .repo-list { display: grid; gap: 8px; margin-top: 14px; }
+    .repo-item {
+      display: block;
+      padding: 10px 11px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--text);
+      background: var(--surface);
+      text-decoration: none;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+    .repo-item:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
+    .repo-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .repo-name { overflow: hidden; color: var(--accent); font-size: 0.82rem; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+    .repo-arrow { color: var(--accent); font-size: 0.9rem; }
+    .repo-meta { margin: 4px 0 0; color: var(--muted); font-size: 0.68rem; }
+    .repo-description { display: -webkit-box; overflow: hidden; margin: 5px 0 0; color: var(--muted); font-size: 0.7rem; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 1; }
+    .repo-status { margin: 10px 0 0; color: var(--muted); font-size: 0.78rem; line-height: 1.45; }
+    .repo-skeleton {
+      height: 52px;
+      border-radius: 12px;
+      background: linear-gradient(100deg, var(--surface) 25%, var(--accent-soft) 42%, var(--surface) 60%);
+      background-size: 240% 100%;
+      animation: repo-shimmer 1.25s ease-in-out infinite;
+    }
+
+    @keyframes repo-shimmer {
+      0% { background-position: 120% 0; }
+      100% { background-position: -120% 0; }
     }
 
     .cover {
@@ -123,10 +335,8 @@
     }
 
     .theme-toggle {
-      position: absolute;
-      top: 18px;
-      right: 18px;
-      z-index: 1;
+      position: static;
+      z-index: auto;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -309,17 +519,33 @@
       .skills { gap: 10px; }
     }
 
+    @media (max-width: 599px) {
+      .profile-card { min-height: 700px; }
+      .back-inner {
+        grid-template-columns: 1fr;
+        align-content: start;
+        gap: 22px;
+        padding-top: 48px;
+      }
+      .back-half:first-child { max-height: none; overflow: visible; }
+      .back-half + .back-half { padding-top: 22px; border-top: 1px solid var(--line); }
+    }
+
     @media (min-width: 960px) {
       body { padding: 50px; }
       .profile-card {
         position: relative;
         display: grid;
-        grid-template-columns: 36% 64%;
         width: min(100%, 900px);
         overflow: visible;
         min-height: 445px;
       }
+      .card-front { display: grid; grid-template-columns: 36% 64%; min-height: 445px; }
       .cover { height: 100%; min-height: 445px; border-radius: 26px 0 0 26px; }
+      .card-back { padding: 22px; }
+      .back-inner { grid-template-columns: 3fr 2fr; gap: 0; padding: 48px 8px 14px; }
+      .back-half:first-child { padding-right: 28px; }
+      .back-half + .back-half { padding: 0 0 0 28px; border-top: 0; border-left: 1px solid var(--line); }
       .profile-body {
         display: flex;
         flex-direction: column;
@@ -380,23 +606,31 @@
 </head>
 <body>
   <main class="profile-card" aria-label="Personal profile card">
-    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
-      <span id="themeIcon" aria-hidden="true">☾</span>
-      <!-- <span id="themeLabel">Dark mode</span> -->
-    </button>
+    <div class="card-front">
+      <div class="face-controls">
+        <button class="more-toggle" id="moreToggle" type="button" aria-expanded="false" aria-label="Show more profile details">
+          <span>More</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h9M17 7l-3-3M17 7l-3 3M16 17H7M7 17l3-3M7 17l3 3"/></svg>
+        </button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+          <span id="themeIcon" aria-hidden="true"></span>
+          <!-- <span id="themeLabel">Dark mode</span> -->
+        </button>
+      </div>
 
-    <div class="cover">
-    </div>
+      <div class="cover">
+      </div>
 
     <div class="profile-body">
       <div class="avatar-wrap">
-        <img class="avatar" src="profile.jpg" alt="Portrait of Muskan Tarafder" />
+        <img class="avatar" src="profile.jpg" alt="Portrait of Muskan Tarafder" loading="eager" decoding="async" fetchpriority="high" />
       </div>
 
       <section class="intro">
         <h1>Muskan Tarafder</h1>
-        <p class="role">Software Engineer (Python Backend)</p>
-        <p class="subtitle">CSE (Data Science)</p>
+        <p class="role">Software Engineer</p>
+        <p class="subtitle">Backend (Python)</p>
+        <p class="location">Bengaluru, India</p>
       </section>
 
       <section class="stats" aria-label="Profile highlights">
@@ -439,13 +673,57 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
       </a>
     </div>
+    </div>
+
+    <section class="card-back" aria-label="More profile details" aria-hidden="true">
+      <div class="face-controls">
+        <button class="back-button" id="backButton" type="button" aria-label="Flip back to profile card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg>
+          <span>Flip</span>
+        </button>
+        <button class="theme-toggle" id="backThemeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+          <span id="backThemeIcon" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="back-inner">
+        <div class="back-half">
+          <h2>Recent work</h2>
+          <p class="repo-status" id="repoStatus">Open More to load my latest public repositories.</p>
+          <div class="repo-list" id="repoList" aria-live="polite"></div>
+          <a class="back-link" href="https://github.com/Muskan-Tarafder" target="_blank" rel="noopener noreferrer">
+            View all on GitHub
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="back-half">
+          <p class="back-kicker">Save contact</p>
+          <h2>Keep in touch.</h2>
+          <p class="back-copy">Add me to your contacts in one tap.</p>
+          <button class="vcard-button" id="downloadVCard" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11.5 12 16l4.5-4.5M5 20h14"/></svg>
+            Download vCard
+          </button>
+          
+        </div>
+      </div>
+    </section>
   </main>
 
   <script>
     const root = document.documentElement;
     const toggle = document.getElementById('themeToggle');
+    const backToggle = document.getElementById('backThemeToggle');
     const label = document.getElementById('themeLabel');
     const icon = document.getElementById('themeIcon');
+    const backIcon = document.getElementById('backThemeIcon');
+    const card = document.querySelector('.profile-card');
+    const moreToggle = document.getElementById('moreToggle');
+    const backButton = document.getElementById('backButton');
+    const cardBack = document.querySelector('.card-back');
+    const repoStatus = document.getElementById('repoStatus');
+    const repoList = document.getElementById('repoList');
+    const downloadVCard = document.getElementById('downloadVCard');
+    let repoRequest = null;
     const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
     let hasManualTheme = false;
 
@@ -459,11 +737,17 @@
 
     function setTheme(theme, persist = false) {
       const dark = theme === 'dark';
+      const themeIcon = dark
+        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.2 8.2 0 0 1 8.8 4a8.4 8.4 0 1 0 11.2 11.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
       root.classList.toggle('dark', dark);
       toggle.setAttribute('aria-pressed', String(dark));
       toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      backToggle.setAttribute('aria-pressed', String(dark));
+      backToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
       // label.textContent = dark ? 'Light mode' : 'Dark mode';
-      icon.textContent = dark ? '☀' : '☾';
+      icon.innerHTML = themeIcon;
+      backIcon.innerHTML = themeIcon;
       if (persist) saveTheme(dark ? 'dark' : 'light');
     }
 
@@ -476,8 +760,144 @@
       setTheme(root.classList.contains('dark') ? 'light' : 'dark', true);
     });
 
+    backToggle.addEventListener('click', () => {
+      hasManualTheme = true;
+      setTheme(root.classList.contains('dark') ? 'light' : 'dark', true);
+    });
+
     systemTheme.addEventListener('change', (event) => {
       if (!hasManualTheme && !getSavedTheme()) setTheme(event.matches ? 'dark' : 'light');
+    });
+
+    function setFlipped(flipped) {
+      card.classList.toggle('is-flipped', flipped);
+      moreToggle.setAttribute('aria-expanded', String(flipped));
+      moreToggle.setAttribute('aria-label', flipped ? 'Profile details shown' : 'Show more profile details');
+      cardBack.setAttribute('aria-hidden', String(!flipped));
+      if (flipped) loadRepositories();
+    }
+
+    function loadRepositories() {
+      if (repoRequest) return repoRequest;
+
+      const cacheKey = 'muskan-github-repos-v1';
+      const cacheDuration = 60 * 60 * 1000;
+
+      function readCache() {
+        try {
+          const cached = JSON.parse(localStorage.getItem(cacheKey));
+          return cached && Date.now() - cached.timestamp < cacheDuration ? cached.repositories : null;
+        } catch (error) {
+          return null;
+        }
+      }
+
+      function writeCache(repositories) {
+        try {
+          localStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), repositories }));
+        } catch (error) {}
+      }
+
+      function showSkeletons() {
+        repoList.replaceChildren();
+        for (let index = 0; index < 3; index += 1) {
+          const skeleton = document.createElement('div');
+          skeleton.className = 'repo-skeleton';
+          skeleton.setAttribute('aria-hidden', 'true');
+          repoList.append(skeleton);
+        }
+      }
+
+      function renderRepositories(repositories) {
+        repoList.replaceChildren();
+        repositories.slice(0, 3).forEach((repository) => {
+          const link = document.createElement('a');
+          link.className = 'repo-item';
+          link.href = repository.html_url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+
+          const row = document.createElement('div');
+          row.className = 'repo-row';
+          const name = document.createElement('span');
+          name.className = 'repo-name';
+          name.textContent = repository.name;
+          const arrow = document.createElement('span');
+          arrow.className = 'repo-arrow';
+          arrow.textContent = '↗';
+          row.append(name, arrow);
+
+          const meta = document.createElement('p');
+          meta.className = 'repo-meta';
+          const language = repository.language || 'Repository';
+          const updated = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(repository.updated_at));
+          meta.textContent = `${language} · Updated ${updated}`;
+
+          link.append(row, meta);
+          if (repository.description) {
+            const description = document.createElement('p');
+            description.className = 'repo-description';
+            description.textContent = repository.description;
+            link.append(description);
+          }
+          repoList.append(link);
+        });
+        repoStatus.textContent = repositories.length ? 'Three most recently updated public repositories.' : 'No public repositories found.';
+      }
+
+      const cachedRepositories = readCache();
+      if (cachedRepositories) {
+        renderRepositories(cachedRepositories);
+        return Promise.resolve(cachedRepositories);
+      }
+
+      repoStatus.textContent = 'Loading latest public repositories…';
+      showSkeletons();
+      repoRequest = fetch('https://api.github.com/users/muskan-tarafder/repos?type=owner&sort=updated&direction=desc&per_page=3', {
+        headers: { Accept: 'application/vnd.github+json' }
+      })
+        .then((response) => {
+          if (!response.ok) throw new Error('GitHub API request failed');
+          return response.json();
+        })
+        .then((repositories) => {
+          writeCache(repositories);
+          renderRepositories(repositories);
+          return repositories;
+        })
+        .catch(() => {
+          repoList.replaceChildren();
+          repoStatus.textContent = 'Repos unavailable right now.';
+        });
+
+      return repoRequest;
+    }
+
+    moreToggle.addEventListener('click', () => setFlipped(true));
+    backButton.addEventListener('click', () => setFlipped(false));
+
+    downloadVCard.addEventListener('click', () => {
+      const vCard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'FN:Muskan Tarafder',
+        'N:Tarafder;Muskan;;;',
+        'TITLE:Software Engineer',
+        'EMAIL;TYPE=INTERNET:muskantarafder357@gmail.com',
+        'URL;TYPE=GitHub:https://github.com/Muskan-Tarafder',
+        'URL;TYPE=LinkedIn:https://linkedin.com/in/muskan-tarafder',
+        'URL;TYPE=Portfolio:https://muski357.xyz',
+        'END:VCARD'
+      ].join('\r\n');
+      const file = new Blob([vCard], { type: 'text/vcard;charset=utf-8' });
+      const downloadUrl = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = downloadUrl;
+      link.download = 'muskan-tarafder.vcf';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(downloadUrl);
     });
   </script>
 </body>
